@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SoulChat",
+  "version": "2.0.0",
+  "identifier": "com.ethereal.soulchat",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "SoulChat | 遇见你的 AI 灵魂伴侣",
+        "width": 420,
+        "height": 820,
+        "resizable": false,
+        "fullscreen": false,
+        "decorations": true,
+        "transparent": false,
+        "center": true,
+        "minWidth": 420,
+        "minHeight": 820,
+        "maxWidth": 420,
+        "maxHeight": 820
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "SocialNetworking",
+    "shortDescription": "AI 灵魂伴侣",
+    "longDescription": "SoulChat 2.0 - 一款面向桌面端的 AI 陪伴社交应用，遇见你的 AI 灵魂伴侣。"
+  },
+  "plugins": {}
+}

@@ -1,0 +1,9 @@
+# Rust 编译产物
+/target/
+**/*.rs.bk
+
+# Tauri 生成的文件
+/gen/schemas/
+
+# 依赖目录
+Cargo.lock

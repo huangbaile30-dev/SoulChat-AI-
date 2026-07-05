@@ -1,0 +1,28 @@
+[package]
+name = "soulchat"
+version = "2.0.0"
+description = "SoulChat 2.0 - 遇见你的 AI 灵魂伴侣"
+authors = ["Ethereal Intelligence"]
+edition = "2021"
+rust-version = "1.77"
+
+# 库 crate（Tauri v2 推荐结构）
+[lib]
+name = "soulchat_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

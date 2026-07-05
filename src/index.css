@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Inter", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #e9e7ed;
+  background-image: radial-gradient(circle at 30% 20%, rgba(0, 122, 255, 0.08), transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(76, 74, 202, 0.08), transparent 40%);
+  color: #1a1b1f;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 420×820 手机比例窗口框 */
+.soulchat-frame {
+  width: 420px;
+  height: 820px;
+  background-color: #faf9fe;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18), 0 0 0 8px rgba(255, 255, 255, 0.5);
+  position: relative;
+}
+
+/* Material Symbols 基础样式 */
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  vertical-align: middle;
+  user-select: none;
+}
+
+@layer components {
+  /* 玻璃拟态卡片 */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  /* 顶部/底部毛玻璃栏 */
+  .glass-bar {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  /* iOS 风格分段控件 */
+  .segmented-control {
+    background: #f2f2f7;
+    padding: 2px;
+    border-radius: 10px;
+  }
+  .segmented-item {
+    transition: all 0.2s ease;
+  }
+  .segmented-item.active {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  /* 按钮按下缩放 */
+  .press-scale {
+    transition: transform 0.1s ease, opacity 0.1s ease;
+  }
+  .press-scale:active {
+    transform: scale(0.97);
+    opacity: 0.9;
+  }
+}
+
+@layer utilities {
+  /* 隐藏滚动条 */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 文本截断到 N 行 */
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* 输入框聚焦样式重置 */
+input:focus,
+textarea:focus {
+  outline: none;
+}
+input::placeholder,
+textarea::placeholder {
+  color: rgba(113, 119, 134, 0.5);
+}
+
+/* 日期选择器图标颜色 */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.4);
+}
