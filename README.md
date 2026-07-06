@@ -30,17 +30,9 @@ Tauri v2 + React 18 + TypeScript + DeepSeek API
 
 ---
 
-## 快速体验
+## 安装
 
-### macOS
-双击 `SoulChat.dmg`，拖到 Applications。
-
-### Web 版（Mac / Windows / Linux）
-```bash
-cd dist
-python3 -m http.server 3000
-# 浏览器打开 http://localhost:3000
-```
+双击 `SoulChat.dmg`，拖 `SoulChat.app` 到 Applications 文件夹即可。
 
 ### 开发
 ```bash
