@@ -1,57 +1,66 @@
-# React + TypeScript + Vite
+# SoulChat — AI 情感聊天助手
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一个桌面 AI 聊天应用。与市面上同类产品的最大区别：**内置心理医生 Skills，自动检测用户语言情绪，自动触发心理支持模式。**
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 核心亮点
 
-## Expanding the ESLint configuration
+### 心理医生 Skills
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+系统实时分析用户输入的每一条消息。当检测到情绪低落、焦虑、崩溃等语义信号时，自动从正常聊天模式切换为心理支持模式——倾听、陪伴，不诊断不说教。
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+检测到极端情况时，自动推送全国心理援助热线：**400-161-9995**。
+
+这个功能不是拍脑袋想的。设计依据是 **2026 年 7 月 15 日生效的《人工智能拟人化互动服务管理暂行办法》**——法规明确要求 AI 互动产品必须具备极端情绪干预能力。
+
+### 阶段式关系模型
+
+智能体不会永远用同一种语气跟你聊天。它会根据你们聊了多少轮，动态调整关系阶段：刚认识时拘谨简短，熟悉之后自然放松。
+
+### 多智能体 + 自定义人格
+
+可以创建多个 AI 角色，每个有独立的名字、性格、头像颜色。预设三种人格：高冷理性、感性共鸣、抽象幽默。也支持自定义 Prompt。
+
+---
+
+## 技术栈
+
+Tauri v2 + React 18 + TypeScript + DeepSeek API
+
+---
+
+## 快速体验
+
+### macOS
+双击 `SoulChat.dmg`，拖到 Applications。
+
+### Web 版（Mac / Windows / Linux）
+```bash
+cd dist
+python3 -m http.server 3000
+# 浏览器打开 http://localhost:3000
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  extends: [
-    // other configs...
-    // Enable lint rules for React
-    reactX.configs['recommended-typescript'],
-    // Enable lint rules for React DOM
-    reactDom.configs.recommended,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+### 开发
+```bash
+pnpm install
+pnpm tauri dev
 ```
+
+---
+
+## 开发方式
+
+本项目通过 AI 协作开发完成：
+- **UI 设计**：Stitch（Google AI 设计工具）
+- **前端代码**：Trae（字节跳动 AI IDE）
+- **后端架构 & Prompt 工程**：Claude Code
+
+我的角色：产品方向、需求定义、代码 Review、最终交付。
+
+---
+
+## License
+
+MIT
